@@ -50,6 +50,10 @@ if(NOT TARGET uninstall AND PROJECT_IS_TOP_LEVEL)
     COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/cmake_uninstall.cmake)
 endif()
 
+if (WIN32)
+    target_link_libraries(${PROJECT_NAME} PRIVATE winmm)
+endif()
+
 if (${BUILD_EXAMPLES})
   message(STATUS "Building examples is enabled")
   add_subdirectory(examples)
